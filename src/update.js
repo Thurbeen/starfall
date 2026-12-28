@@ -1,4 +1,5 @@
 import { WIDTH } from './state.js';
+import { scoreEvents } from './score.js';
 
 export function update(state, input, dt) {
   if (state.over) return;
@@ -12,4 +13,5 @@ export function update(state, input, dt) {
   for (const shot of state.shots) shot.y -= 900 * dt;
   state.shots = state.shots.filter((shot) => shot.y > -20);
   if (state.enemies.length === 0) state.enemies.push({ x: 840, y: 220, r: 24 });
+  scoreEvents(state);
 }

@@ -1,3 +1,5 @@
+import { createScore, LIVES } from './score.js';
+
 export const WIDTH = 1280;
 export const HEIGHT = 720;
 
@@ -9,5 +11,6 @@ export function createState() {
     shots: [],
     enemies: [],
     events: [],
+    score: createScore(LIVES),
   };
 }

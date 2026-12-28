@@ -6,6 +6,7 @@ A small space shooter in the browser. No dependencies, no build step.
 | --- | --- |
 | `src/state.js` | the state of a game at its start |
 | `src/update.js` | the rules: what one frame changes |
+| `src/score.js` | points, combo, best score and lives, from `state.events` |
 | `src/render.js` | everything that is drawn, and the HUD |
 
 - `state.events` is cleared each frame. An enemy hit by a shot pushes
