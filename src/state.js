@@ -8,6 +8,8 @@ export function createState() {
     ship: { x: WIDTH / 2, y: HEIGHT - 90, r: 22 },
     shots: [],
     enemies: [],
+    wave: 0,
+    spawns: [],
     events: [],
   };
 }
