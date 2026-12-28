@@ -55,3 +55,15 @@ test('a new game has three lives, and update leaves a finished game alone', () =
   update(state, {}, 0.1);
   assert.equal(state.time, time);
 });
+
+test('real shots and collisions reach the score', () => {
+  const state = createState();
+  state.enemies = [{ x: 300, y: 300, r: 14, kind: 'dart', hp: 1 }];
+  state.shots = [{ x: 300, y: 310, r: 5 }];
+  update(state, {}, 0.01);
+  assert.equal(state.score.points, POINTS.dart);
+  const { ship } = state;
+  state.enemies = [{ x: ship.x, y: ship.y, r: 22, kind: 'drone', hp: 1 }];
+  update(state, {}, 0.01);
+  assert.equal(state.score.lives, 2);
+});
