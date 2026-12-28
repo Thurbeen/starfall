@@ -1,4 +1,4 @@
-body { margin: 0; background: #3a3a3a; overflow: hidden; }
+body { margin: 0; background: #05060f; overflow: hidden; }
 canvas { width: 100vw; height: 100vh; display: block; }
 #hud { position: fixed; top: 16px; left: 20px; color: #888; font: 20px monospace; }
 #hud .score { color: #fff; font-size: 40px; font-weight: bold; }
