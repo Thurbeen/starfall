@@ -1,4 +1,5 @@
 import { WIDTH, HEIGHT } from './state.js';
+import { scoreEvents } from './score.js';
 
 const SHOT_SPEED = 900;
 // speed: pixels per second down; chase: pixels per second sideways towards the ship.
@@ -22,6 +23,7 @@ export function update(state, input, dt) {
   spawn(state);
   moveEnemies(state, dt);
   collide(state, dt);
+  scoreEvents(state);
 }
 
 // Each wave has more enemies, closer together, and starts when the last one is gone.

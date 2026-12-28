@@ -42,6 +42,7 @@ test('waves grow and bring in all three kinds', () => {
   const state = createState();
   const seen = {};
   for (let i = 0; i < 20000 && state.wave < 5; i++) {
+    state.score.lives = 3; // the idle ship is hit often: keep the game going
     const before = new Set(state.enemies);
     update(state, {}, 0.02);
     for (const e of state.enemies) {

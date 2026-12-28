@@ -15,5 +15,17 @@ export function render(ctx, state) {
 }
 
 export function hudHtml(state) {
-  return 'starfall';
+  const { points, best, record, combo, lives } = state.score;
+  const board = `<div class="score">${points}</div>
+<div>best ${best}</div>
+<div class="lives" aria-label="${lives} lives">${'▲'.repeat(lives)}</div>
+${combo > 1 ? `<div class="combo">combo x${combo}</div>` : ''}`;
+  if (!state.over) return board;
+  return `${board}
+<div class="panel" role="dialog" aria-label="Game over">
+<h1>Game over</h1>
+<p>${points} points</p>
+<p>${record ? 'New best score!' : `best ${best}`}</p>
+<button data-restart>Play again (Enter)</button>
+</div>`;
 }
